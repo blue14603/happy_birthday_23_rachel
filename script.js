@@ -49,7 +49,7 @@
   const gallery = $("#gallery");
   // Hand-tuned widths/offsets so the wall looks "salon hung", not like a grid
   const hang = [
-    { w: "100%", mt: 0 }, { w: "92%", mt: 34 }, { w: "76%", mt: 8 }, { w: "100%", mt: 20 },
+    { w: "100%", mt: 0 }, { w: "92%", mt: 34 }, { w: "100%", mt: 8 }, { w: "100%", mt: 20 },
     { w: "96%", mt: 0 }, { w: "80%", mt: 26 }, { w: "86%", mt: 10 }, { w: "100%", mt: 16 },
     { w: "94%", mt: 30 }, { w: "100%", mt: 4 },
   ];
@@ -85,6 +85,7 @@
     const h = hang[i % hang.length];
     fig.style.setProperty("--w", h.w);
     fig.style.setProperty("--mt", h.mt + "px");
+    if (s.ratio) { fig.classList.add("has-ratio"); fig.style.setProperty("--ar", s.ratio); }
     const inner = el("div", "scene-inner");
     if (frameType(s) === "gold") inner.append(el("span", "picture-light"));
     const btn = el("button", "scene-btn");
@@ -124,12 +125,43 @@
   const back = viewer.querySelector(".vc-back");
   let cur = -1, busy = false;
 
-  function targetRect(ar) {
+  const place = (r) =>
+    Object.assign(card.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+  let frontRect = null, backRect = null;
+
+  // Front: the photo at its own aspect ratio, as large as fits
+  function photoRect(ar) {
     const vw = innerWidth, vh = innerHeight;
     let w = Math.min(vw * 0.88, 520), h = w / ar;
     const maxH = vh * 0.74;
     if (h > maxH) { h = maxH; w = h * ar; }
     return { left: (vw - w) / 2, top: (vh - h) / 2 - 12, width: w, height: h };
+  }
+  function buildBack(s, i) {
+    const sb = el("div", "scene-back");
+    const wrap = el("div", "sb-wrap");
+    wrap.append(el("p", "sb-title", s.title || `Scene ${pad(i + 1)}`));
+    if (s.caption) wrap.append(el("h3", "sb-caption", s.caption));
+    wrap.append(el("p", "sb-text", s.text || ""), el("span", "sb-orn", "❦"));
+    sb.append(wrap);
+    return sb;
+  }
+  // Back: a card tall enough for the note (scrolls only if it really must)
+  function noteRect(s, i) {
+    const vw = innerWidth, vh = innerHeight;
+    const w = Math.min(vw * 0.9, 500);
+    const probe = buildBack(s, i);
+    probe.style.cssText = `position:fixed;left:-9999px;top:0;width:${w}px;height:auto;visibility:hidden;overflow:visible`;
+    document.body.append(probe);
+    const need = probe.offsetHeight;
+    probe.remove();
+    const h = Math.min(vh * 0.84, Math.max(w * 0.8, need));
+    return { left: (vw - w) / 2, top: (vh - h) / 2 - 12, width: w, height: h };
+  }
+  function setFlipped(f) {
+    card.classList.add("resizing");
+    viewer.classList.toggle("flipped", f);
+    place(f ? backRect : frontRect);
   }
   const flipTransform = (a, b) =>
     `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`;
@@ -141,18 +173,17 @@
     const s = scenes[i];
     const fig = gallery.children[i];
     const src = fig.querySelector(".frame").getBoundingClientRect();
-    const T = targetRect(src.width / src.height);
 
     front.replaceChildren();
     const f = buildFrame(s, i);
     f.classList.add(`frame-${frameType(s)}`);
     front.append(f);
+    back.replaceChildren(buildBack(s, i));
 
-    const sb = el("div", "scene-back");
-    sb.append(el("p", "sb-title", s.title || `Scene ${pad(i + 1)}`), el("p", "sb-text", s.text || ""), el("span", "sb-orn", "❦"));
-    back.replaceChildren(sb);
-
-    Object.assign(card.style, { left: T.left + "px", top: T.top + "px", width: T.width + "px", height: T.height + "px" });
+    frontRect = photoRect(src.width / src.height);
+    backRect = noteRect(s, i);
+    card.classList.remove("resizing");
+    place(frontRect);
     viewer.classList.remove("flipped");
     viewer.classList.add("open");
     viewer.setAttribute("aria-hidden", "false");
@@ -160,10 +191,10 @@
     fig.classList.add("hidden-for-viewer");
     requestAnimationFrame(() => viewer.classList.add("visible"));
 
-    await card.animate([{ transform: flipTransform(src, T) }, { transform: "none" }], { duration: 300, easing: EASE }).finished;
+    await card.animate([{ transform: flipTransform(src, frontRect) }, { transform: "none" }], { duration: 300, easing: EASE }).finished;
     markSeen(i);
     await sleep(160);
-    viewer.classList.add("flipped");
+    setFlipped(true);
     busy = false;
   }
 
@@ -171,14 +202,14 @@
     if (busy || cur < 0) return;
     busy = true;
     if (viewer.classList.contains("flipped")) {
-      viewer.classList.remove("flipped");
-      await sleep(450);
+      setFlipped(false);
+      await sleep(560);
     }
+    card.classList.remove("resizing");
     const fig = gallery.children[cur];
     const src = fig.querySelector(".frame").getBoundingClientRect();
-    const T = card.getBoundingClientRect();
     viewer.classList.remove("visible");
-    await card.animate([{ transform: "none" }, { transform: flipTransform(src, T) }], { duration: 250, easing: EASE }).finished;
+    await card.animate([{ transform: "none" }, { transform: flipTransform(src, frontRect) }], { duration: 250, easing: EASE }).finished;
     fig.classList.remove("hidden-for-viewer");
     viewer.classList.remove("open");
     viewer.setAttribute("aria-hidden", "true");
@@ -187,7 +218,10 @@
     busy = false;
   }
 
-  card.addEventListener("click", () => { if (!busy) viewer.classList.toggle("flipped"); });
+  card.addEventListener("click", (e) => {
+    if (busy || e.target.closest(".scene-back.scrolling")) return;
+    setFlipped(!viewer.classList.contains("flipped"));
+  });
   viewer.querySelector(".viewer-scrim").addEventListener("click", closeViewer);
   viewer.querySelector(".viewer-close").addEventListener("click", closeViewer);
 
