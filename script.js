@@ -41,7 +41,11 @@
   //  GALLERY
   // =================================================================
   const STORE = "khue-scenes-v1";
-  const seen = new Set(JSON.parse(localStorage.getItem(STORE) || "[]"));
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(STORE) || "[]"); } catch (e) { return []; } },
+    set(v) { try { localStorage.setItem(STORE, JSON.stringify(v)); } catch (e) {} },
+  };
+  const seen = new Set(store.get());
   const gallery = $("#gallery");
   // Hand-tuned widths/offsets so the wall looks "salon hung", not like a grid
   const hang = [
@@ -105,7 +109,7 @@
   function markSeen(i) {
     if (seen.has(i)) return;
     seen.add(i);
-    localStorage.setItem(STORE, JSON.stringify([...seen]));
+    store.set([...seen]);
     gallery.children[i].classList.add("seen");
     updateProgress();
     if (seen.size === scenes.length) setTimeout(() => confetti.rain(2000), 900);
