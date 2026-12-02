@@ -295,7 +295,7 @@
     const P = finalPose();
     rig.rot = 0; rig.sx = rig.sy = 1; rig.s = P.s;
     rig.x = P.x; rig.y = P.yStart; setHead(-25); render();
-    if (CONFIG.music) window.bdayMusic?.(); else sfx.happyBirthday();
+    sfx.happyBirthday();
     const amp = 0.06 * L.W;
     await tween(4800, (t) => {
       const e = E.outCubic(t);
@@ -311,11 +311,23 @@
   function finish() {
     if (finished) return;
     finished = true;
-    if (skipping && CONFIG.music) window.bdayMusic?.();
     skipBtn.hidden = true;
     rigEl.classList.add("bobbing");
     endBox.classList.add("show");
     window.bdayConfetti?.rain(2500);
+    // Locked until the birthday? Show a live countdown instead of the button.
+    const lock = window.bdayLock;
+    if (lock && lock.isLocked()) {
+      const go = $("#intro-go");
+      go.disabled = true;
+      go.style.animation = "none";
+      const upd = () => {
+        if (lock.isLocked()) go.textContent = lock.countdownText();
+        else { go.disabled = false; go.textContent = "Mở quà 🎁"; clearInterval(timer); }
+      };
+      const timer = setInterval(upd, 1000);
+      upd();
+    }
   }
 
   function placeFinal() {

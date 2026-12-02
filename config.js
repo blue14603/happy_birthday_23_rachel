@@ -1,108 +1,101 @@
 // ============================================================
 //  👉 FILE DUY NHẤT BẠN CẦN SỬA 👈
-//  Đổi tên, lời chúc, đường dẫn ảnh ở đây là xong.
-//  Ảnh bỏ vào thư mục /images (jpg, png, webp... đều được).
+//  Ảnh bỏ vào thư mục /images, đặt tên đúng như bên dưới
+//  (scene-01.jpg, scene-02.jpg, ...). Đuôi .jpg/.png/.webp đều được,
+//  chỉ cần sửa lại đường dẫn cho khớp.
 // ============================================================
 
 const CONFIG = {
-  // Tên người được chúc mừng
-  friendName: "Rachel",
-
-  // Tên của bạn (người tặng)
-  fromName: "Tớ",
+  friendName: "Khuê",   // tên hiện trong trang
+  fromName: "Tớ",       // tên bạn (ký cuối thư)
 
   // ---------------- INTRO (đèn bàn nhảy lên chữ I) ----------------
   introAnimation: {
-    enabled: true,                                 // false = bỏ intro, vào thẳng lịch quà
-    word: "PIXAR",                                 // chữ trên sân khấu (nên có chữ "I")
-    bannerText: "Happy 23rd Birthday Rachelll",    // chữ trên banner
+    enabled: true,
+    word: "PIXAR",
+    bannerText: "Happy 23rd Birthday Rachelll",
   },
 
-  // Lời nhắn hiện ở đầu trang lịch quà
-  intro: "Hôm nay là một ngày đặc biệt, nên tớ chuẩn bị cho cậu vài món quà nhỏ. Mỗi hộp là một kỷ niệm và một lời chúc. Mở từ từ thôi nhé! 🎁",
-
-  // Ngày sinh nhật (YYYY-MM-DD). Dùng cho dòng chữ đếm ngược.
+  // Ngày sinh nhật (YYYY-MM-DD).
   birthday: "2026-12-20",
-
-  // true = khóa toàn bộ quà cho tới đúng ngày sinh nhật (để bạn gửi link trước cũng được)
+  // true = khóa cửa phòng chiếu tới đúng ngày (để gửi link trước cũng được)
   lockUntilBirthday: false,
 
-  // Nhạc nền (tùy chọn). Bỏ file mp3 vào /music rồi ghi đường dẫn, ví dụ "music/happy-birthday.mp3".
-  // Để "" nếu không dùng nhạc.
-  music: "",
+  // ---------------- PHÒNG CHIẾU ----------------
+  room: {
+    nowShowing: "NOW SHOWING",
+    title: "Khuê",                     // chữ to trên bảng đèn
+    subtitle: "Happy 23rd Birthday",
+    hint: "Chạm vào từng khung hình để lật xem nhé",
+  },
 
-  // ---------------- CÁC HỘP QUÀ ----------------
-  // Thêm/bớt thoải mái, bao nhiêu hộp cũng được.
-  //   photo : đường dẫn ảnh (để "" nếu không có ảnh)
-  //   title : tiêu đề kỷ niệm
-  //   date  : thời gian/địa điểm (tùy chọn)
-  //   wish  : lời chúc / lời nhắn
-  //   emoji : hiện khi chưa có ảnh
-  gifts: [
-    {
-      photo: "images/1.jpg",
-      title: "Lần đầu gặp nhau",
-      date: "Tháng 9, 2019",
-      wish: "Ai mà ngờ được cái đứa ngồi cạnh tớ hôm đó lại thành bạn thân lâu đến vậy. Chúc cậu tuổi mới luôn gặp được những người tốt như cậu đã gặp tớ =))",
-      emoji: "👋",
-    },
-    {
-      photo: "images/2.jpg",
-      title: "Chuyến đi đầu tiên",
-      date: "Đà Lạt, 2021",
-      wish: "Lạnh run mà vẫn đòi ăn kem. Chúc cậu tuổi mới đi thật nhiều nơi, và nhớ rủ tớ theo nhé!",
-      emoji: "🧳",
-    },
-    {
-      photo: "images/3.jpg",
-      title: "Những buổi ôn thi xuyên đêm",
-      date: "",
-      wish: "Cảm ơn cậu vì đã cùng tớ vượt qua những lúc mệt nhất. Chúc cậu luôn đủ sức khỏe và kiên nhẫn để đạt được mọi thứ cậu muốn.",
-      emoji: "📚",
-    },
-    {
-      photo: "images/4.jpg",
-      title: "Quán quen",
-      date: "",
-      wish: "Chúc cậu năm nay ăn mãi không béo, tiêu mãi không hết tiền 💸",
-      emoji: "🍜",
-    },
-    {
-      photo: "images/5.jpg",
-      title: "Lần cãi nhau to nhất",
-      date: "",
-      wish: "Giận nhau được đúng 2 tiếng rồi lại nhắn tin. Chúc tình bạn mình cứ mãi như vậy nhé.",
-      emoji: "😤",
-    },
-    {
-      photo: "images/6.jpg",
-      title: "Ảnh dìm huyền thoại",
-      date: "",
-      wish: "Tấm này tớ giữ làm bảo hiểm. Chúc cậu tuổi mới xinh đẹp hơn (để tớ hết cái để dìm) 🤭",
-      emoji: "📸",
-    },
-    {
-      photo: "images/7.jpg",
-      title: "Sinh nhật năm ngoái",
-      date: "",
-      wish: "Năm ngoái cậu ước gì nhỉ? Mong là nó đã thành sự thật. Còn năm nay, chúc cậu ước gì được nấy!",
-      emoji: "🎂",
-    },
-    {
-      photo: "images/8.jpg",
-      title: "Điều tớ chưa từng nói",
-      date: "",
-      wish: "Có cậu làm bạn là một trong những điều may mắn nhất của tớ. Chúc cậu luôn hạnh phúc, thật sự hạnh phúc.",
-      emoji: "💌",
-    },
+  // ---------------- CÁC KHUNG HÌNH ----------------
+  //  frame : "gold" (khung vàng chạm trổ) hoặc "film" (dải phim)
+  //  shape : "portrait" (dọc 4:5), "landscape" (ngang 4:3), "square" (vuông)
+  //  → Mình đã chọn sẵn khung + tỉ lệ cho đẹp tường. Bạn chỉ cần chọn ảnh
+  //    có hướng hợp với "shape" (ảnh lệch tỉ lệ vẫn được, sẽ tự cắt vừa khung).
+  //  title : tên cảnh nhỏ ở mặt sau (tùy chọn)
+  //  text  : 2–3 câu bạn trân trọng ở Khuê (hiện khi lật ảnh)
+  scenes: [
+    { photo: "images/scene-01.jpg", frame: "gold", shape: "portrait",
+      title: "Scene 01", text: "Viết 2–3 câu về điều bạn trân trọng ở Khuê vào đây. Ví dụ: cách cậu luôn lắng nghe mà chẳng bao giờ phán xét." },
+    { photo: "images/scene-02.jpg", frame: "film", shape: "landscape",
+      title: "Scene 02", text: "Nội dung mặt sau tấm thứ hai." },
+    { photo: "images/scene-03.jpg", frame: "gold", shape: "square",
+      title: "Scene 03", text: "Nội dung mặt sau tấm thứ ba." },
+    { photo: "images/scene-04.jpg", frame: "film", shape: "portrait",
+      title: "Scene 04", text: "Nội dung mặt sau tấm thứ tư." },
+    { photo: "images/scene-05.jpg", frame: "gold", shape: "landscape",
+      title: "Scene 05", text: "Nội dung mặt sau tấm thứ năm." },
+    { photo: "images/scene-06.jpg", frame: "gold", shape: "portrait",
+      title: "Scene 06", text: "Nội dung mặt sau tấm thứ sáu." },
+    { photo: "images/scene-07.jpg", frame: "film", shape: "square",
+      title: "Scene 07", text: "Nội dung mặt sau tấm thứ bảy." },
+    { photo: "images/scene-08.jpg", frame: "gold", shape: "portrait",
+      title: "Scene 08", text: "Nội dung mặt sau tấm thứ tám." },
+    { photo: "images/scene-09.jpg", frame: "film", shape: "landscape",
+      title: "Scene 09", text: "Nội dung mặt sau tấm thứ chín." },
+    { photo: "images/scene-10.jpg", frame: "gold", shape: "landscape",
+      title: "Scene 10", text: "Nội dung mặt sau tấm thứ mười." },
   ],
 
-  // ---------------- MÓN QUÀ CUỐI ----------------
-  // Mở khóa sau khi đã mở hết các hộp ở trên.
-  finalGift: {
-    photo: "images/final.jpg",
-    title: "Chúc mừng sinh nhật! 🎉",
-    message:
-      "Gửi cậu,\n\nCảm ơn cậu vì đã luôn ở đây, qua những ngày vui lẫn ngày tệ. Tuổi mới chúc cậu thật nhiều sức khỏe, thật nhiều niềm vui, công việc thuận lợi, và luôn được yêu thương.\n\nDù sau này có bận rộn thế nào thì nhớ là vẫn còn tớ nhé.\n\nSinh nhật vui vẻ! 🥳",
+  // ---------------- MÁY HÁT (Spotify) ----------------
+  // Đổi bài: trên Spotify bấm "Chia sẻ → Sao chép liên kết bài hát" rồi dán vào "spotify".
+  // Lưu ý: Khuê cần đăng nhập Spotify trên trình duyệt thì mới nghe trọn bài,
+  // nếu không Spotify chỉ cho nghe 30 giây.
+  songs: [
+    { title: "Heather", artist: "Conan Gray", color: "#7c8cb5",
+      spotify: "https://open.spotify.com/track/00SMNEypR5LskVDgFv01tN" },
+    { title: "Back To December (Taylor's Version)", artist: "Taylor Swift", color: "#8e5a9b",
+      spotify: "https://open.spotify.com/track/79uDOz0zuuWS7HWxzMmTa2" },
+    { title: "Đêm Giáng Sinh Mùa Hạ", artist: "Bùi Trường Linh & Anh Trai Say Hi", color: "#2f6b4f",
+      spotify: "https://open.spotify.com/track/2hS6LfQmkTvbax0FN9a7rs" },
+    { title: "Santa Tell Me", artist: "Ariana Grande", color: "#b8323f",
+      spotify: "https://open.spotify.com/track/0lizgQ7Qw35od7CYaoMBZb" },
+    { title: "Mistletoe", artist: "Justin Bieber", color: "#3d7a3a",
+      spotify: "https://open.spotify.com/track/7xapw9Oy21WpfEcib2ErSA" },
+    { title: "Christmas Tree Farm", artist: "Taylor Swift", color: "#c0703a",
+      spotify: "https://open.spotify.com/track/2mvabkN1i2gLnGAPUVdwek" },
+  ],
+
+  // ---------------- THE END (lá thư dài, chạy như credits phim) ----------------
+  // Xem hết tất cả khung hình thì nút "The End" mới mở.
+  // Xuống dòng 2 lần (\n\n) = sang đoạn mới.
+  finale: {
+    letter:
+      "Gửi Khuê,\n\n" +
+      "Đây là chỗ để bạn viết lá thư dài và sến nhất có thể. Cứ viết thoải mái, chữ sẽ tự chạy chậm như credits cuối phim.\n\n" +
+      "Đoạn thứ hai...\n\n" +
+      "Đoạn thứ ba...\n\n" +
+      "Chúc mừng sinh nhật 23 tuổi. Thương cậu nhiều.",
+    signature: "Tớ",
+    // Vài dòng credits vui ở cuối (để [] nếu không muốn)
+    credits: [
+      { role: "Starring", name: "Khuê as Herself" },
+      { role: "Directed by", name: "Tớ" },
+      { role: "Soundtrack", name: "December Mixtape" },
+      { role: "Filmed on location", name: "23 năm cuộc đời của cậu" },
+    ],
+    closing: "Happy 23rd Birthday, Khuê 🎂",
   },
 };

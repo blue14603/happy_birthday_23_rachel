@@ -1,23 +1,20 @@
-# 🎁 Trang web quà sinh nhật
+# 🎬 Khuê: The Movie
 
-Web tĩnh dạng "lịch mở quà": bấm vào từng hộp để mở ra một tấm ảnh kỷ niệm kèm một lời chúc. Mở hết các hộp thì món quà cuối (một lá thư) sẽ được mở khóa.
+Quà sinh nhật dạng web tĩnh, gồm 3 phần:
+1. **Intro**: đèn bàn nhảy lên chữ "I", bị nảy lên trời, rồi đội mũ sinh nhật bay xuống kèm banner.
+2. **Phòng chiếu phim xưa**: rèm nhung kéo ra, tường treo khung vàng và dải phim. Chạm vào ảnh thì ảnh phóng to rồi lật ra mặt sau. Bấm máy hát để mở December Mixtape trên Spotify.
+3. **The End**: xem hết các ảnh thì mở được lá thư dài, chạy chậm như credits cuối phim.
 
 ## 1. Tùy chỉnh nội dung
 
 Chỉ cần sửa **`config.js`**:
+- `scenes`: 10 khung hình. Khung (`gold`/`film`) và tỉ lệ (`portrait`/`landscape`/`square`) đã chọn sẵn. Bạn bỏ ảnh vào `images/scene-01.jpg` … `scene-10.jpg` và viết 2–3 câu vào `text`.
+- `songs`: link Spotify của từng bài (trên Spotify bấm Chia sẻ → Sao chép liên kết bài hát).
+- `finale.letter`: lá thư cuối. Để trống một dòng (`\n\n`) là sang đoạn mới.
+- `introAnimation`, `room`, `lockUntilBirthday`, …
 
-- `friendName`, `fromName`: tên người nhận / người tặng
-- `intro`: lời mở đầu
-- `birthday`: ngày sinh nhật (dùng để đếm ngược)
-- `lockUntilBirthday`: `true` để khóa quà cho tới đúng ngày
-- `music`: đường dẫn file nhạc nền (tùy chọn), ví dụ `music/song.mp3`
-- `gifts`: danh sách hộp quà (ảnh, tiêu đề, ngày, lời chúc, emoji). Thêm hoặc bớt tùy ý.
-- `finalGift`: lá thư cuối cùng
-
-Ảnh bỏ vào thư mục `images/` (ví dụ `images/1.jpg`). Nếu thiếu ảnh, trang sẽ tự hiện emoji thay thế.
-
-> Mẹo: nên nén ảnh trước khi đưa lên (chiều rộng khoảng 1200px, dung lượng dưới 500KB) để trang tải nhanh trên điện thoại.
-> Lưu ý: tên file phân biệt chữ hoa, chữ thường trên GitHub Pages (`1.JPG` khác `1.jpg`).
+> Mẹo: nén ảnh xuống khoảng 1200px, dưới 500KB. Tên file phân biệt hoa thường (`1.JPG` khác `1.jpg`).
+> Ảnh lệch tỉ lệ với khung vẫn dùng được, ảnh sẽ tự cắt cho vừa.
 
 ## 2. Xem thử trên máy
 
@@ -45,12 +42,3 @@ rồi vào http://localhost:8000
 4. Khoảng 1 phút sau, trang sẽ có ở `https://<username>.github.io/happy-birthday/` 🎉
 
 ⚠️ Repo public thì ai có link cũng xem được ảnh, nên chỉ đưa lên những ảnh bạn thấy ổn.
-
-## 4. Intro đèn bàn
-
-Khi mở trang sẽ chạy một đoạn intro: chiếc đèn bàn nhảy vào, nhảy lên chữ "I", bị nảy bật lên trời, rồi đội mũ sinh nhật và ôm bóng bay bay xuống, kèm banner chúc mừng. Âm thanh được tạo bằng code; nếu có `music` trong `config.js` thì nhạc đó sẽ phát lúc đèn bay xuống.
-
-Chỉnh trong `config.js`, mục `introAnimation`:
-- `word`: chữ trên sân khấu (nên có chữ "I")
-- `bannerText`: chữ trên banner
-- `enabled: false`: tắt intro
