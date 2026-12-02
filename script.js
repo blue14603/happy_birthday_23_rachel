@@ -16,7 +16,7 @@
   // ---------- Text ----------
   document.querySelectorAll(".friend-name").forEach((e) => (e.textContent = C.friendName));
   document.querySelectorAll(".from-name").forEach((e) => (e.textContent = C.fromName));
-  document.title = `Happy Birthday ${C.friendName} 🎬`;
+  document.title = (C.room && C.room.title) || `Happy Birthday ${C.friendName}`;
   const R = Object.assign(
     { nowShowing: "NOW SHOWING", title: C.friendName, subtitle: "Happy Birthday", hint: "Chạm vào từng khung hình để lật xem nhé" },
     C.room || {}

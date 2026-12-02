@@ -23,9 +23,9 @@ const CONFIG = {
 
   // ---------------- PHÒNG CHIẾU ----------------
   room: {
-    nowShowing: "NOW SHOWING",
-    title: "Khuê",                     // chữ to trên bảng đèn
-    subtitle: "Happy 23rd Birthday",
+    nowShowing: "NẤM BÒ PRESENTS",
+    title: "The Eve Before 23",           // tên phim, chữ to trên bảng đèn
+    subtitle: "starring Bông Bò · 02.12",
     hint: "Chạm vào từng khung hình để lật xem nhé",
   },
 
