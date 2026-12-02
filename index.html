@@ -7,29 +7,131 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fredoka:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="intro.css" />
 </head>
 <body>
   <div class="bg-floaties" aria-hidden="true"></div>
   <canvas id="confetti"></canvas>
 
-  <!-- Màn hình chào -->
-  <section id="welcome" class="screen active">
-    <div class="welcome-card">
-      <div class="cake">🎂</div>
-      <p class="hello">Gửi <span class="friend-name"></span>,</p>
-      <h1 class="title">Happy Birthday!</h1>
-      <p id="intro-text" class="intro"></p>
-      <p id="countdown" class="countdown"></p>
-      <button id="start-btn" class="btn">Mở quà thôi 🎁</button>
+  <!-- ============ INTRO (đèn bàn) ============ -->
+  <section id="intro" class="intro-stage">
+    <div class="sky-stars" aria-hidden="true"></div>
+    <div class="floor"></div>
+    <div id="lamp-shadow" class="lamp-shadow"></div>
+    <div id="intro-word" class="word" aria-hidden="true"></div>
+
+    <div id="rig" class="rig">
+      <div class="rig-bob">
+        <svg class="lamp" viewBox="-130 -380 260 380" overflow="visible" aria-hidden="true">
+          <defs>
+            <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" />
+              <stop offset="1" stop-color="#aeb6c2" />
+            </linearGradient>
+            <radialGradient id="bulbGlow">
+              <stop offset="0" stop-color="#fff6c4" stop-opacity=".95" />
+              <stop offset=".4" stop-color="#ffe9a0" stop-opacity=".35" />
+              <stop offset="1" stop-color="#ffe9a0" stop-opacity="0" />
+            </radialGradient>
+            <pattern id="hatStripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+              <rect width="12" height="12" fill="#ff6b9d" />
+              <rect width="6" height="12" fill="#ffd166" />
+            </pattern>
+          </defs>
+
+          <!-- Bóng bay (chỉ hiện ở đoạn cuối) -->
+          <g class="festive-only balloons">
+            <g fill="none" stroke="#e8e2d6" stroke-width="1.5">
+              <path d="M22 -140 Q-10 -200 -62 -266" />
+              <path d="M22 -140 Q10 -230 0 -304" />
+              <path d="M22 -140 Q50 -200 60 -266" />
+              <path d="M22 -140 Q0 -190 -8 -228" />
+            </g>
+            <g>
+              <ellipse cx="-62" cy="-300" rx="26" ry="32" fill="#ff6b9d" />
+              <path d="M-66 -266 L-58 -266 L-62 -270 Z" fill="#ff6b9d" />
+              <ellipse cx="-71" cy="-312" rx="6" ry="10" fill="#fff" opacity=".45" />
+            </g>
+            <g>
+              <ellipse cx="0" cy="-338" rx="26" ry="32" fill="#ffd166" />
+              <path d="M-4 -304 L4 -304 L0 -308 Z" fill="#ffd166" />
+              <ellipse cx="-9" cy="-350" rx="6" ry="10" fill="#fff" opacity=".45" />
+            </g>
+            <g>
+              <ellipse cx="60" cy="-300" rx="26" ry="32" fill="#06d6a0" />
+              <path d="M56 -266 L64 -266 L60 -270 Z" fill="#06d6a0" />
+              <ellipse cx="51" cy="-312" rx="6" ry="10" fill="#fff" opacity=".45" />
+            </g>
+            <g>
+              <ellipse cx="-8" cy="-262" rx="23" ry="29" fill="#b79cf0" />
+              <path d="M-12 -231 L-4 -231 L-8 -235 Z" fill="#b79cf0" />
+              <ellipse cx="-16" cy="-273" rx="5" ry="9" fill="#fff" opacity=".45" />
+            </g>
+          </g>
+
+          <!-- Thân đèn -->
+          <g class="lamp-body">
+            <path d="M-42 0 Q-42 -15 -26 -17 L26 -17 Q42 -15 42 0 Z" fill="url(#metal)" stroke="#8b94a1" stroke-width="2" />
+            <line x1="0" y1="-20" x2="-16" y2="-90" stroke="#9aa3ae" stroke-width="5" stroke-linecap="round" />
+            <line x1="9" y1="-20" x2="-7" y2="-90" stroke="#dfe3e9" stroke-width="5" stroke-linecap="round" />
+            <circle cx="4" cy="-20" r="6" fill="#c3c9d1" stroke="#8b94a1" stroke-width="2" />
+            <line x1="-16" y1="-90" x2="18" y2="-140" stroke="#9aa3ae" stroke-width="5" stroke-linecap="round" />
+            <line x1="-7" y1="-90" x2="26" y2="-138" stroke="#dfe3e9" stroke-width="5" stroke-linecap="round" />
+            <circle cx="-11" cy="-90" r="6" fill="#c3c9d1" stroke="#8b94a1" stroke-width="2" />
+
+            <g id="lamp-head" transform="translate(22 -140) rotate(-25)">
+              <circle cx="-64" cy="0" r="58" fill="url(#bulbGlow)" />
+              <path d="M16 -11 L0 -13 L-46 -33 Q-58 0 -46 33 L0 13 L16 11 Q20 0 16 -11 Z" fill="url(#metal)" stroke="#8b94a1" stroke-width="2" stroke-linejoin="round" />
+              <ellipse cx="-50" cy="0" rx="7" ry="31" fill="#fffbe3" stroke="#e9dca8" stroke-width="1.5" />
+              <circle cx="0" cy="0" r="6" fill="#c3c9d1" stroke="#8b94a1" stroke-width="2" />
+              <!-- Mũ sinh nhật -->
+              <g class="festive-only">
+                <path d="M-28 -25 L4 -14 L-18 -66 Z" fill="url(#hatStripes)" stroke="#d94b84" stroke-width="1.5" stroke-linejoin="round" />
+                <circle cx="-18" cy="-68" r="6.5" fill="#fff" />
+              </g>
+            </g>
+
+            <!-- Nơ cổ -->
+            <g class="festive-only" transform="translate(4 -114) rotate(-56)">
+              <path d="M0 0 L-13 -9 L-13 9 Z M0 0 L13 -9 L13 9 Z" fill="#e63950" stroke="#b8213a" stroke-width="1.5" stroke-linejoin="round" />
+              <circle r="4" fill="#b8213a" />
+            </g>
+          </g>
+        </svg>
+
+        <div id="banner-wrap" class="banner-wrap festive-only">
+          <svg class="banner-strings" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="12" y1="10" x2="50" y2="0" vector-effect="non-scaling-stroke" />
+            <line x1="88" y1="10" x2="50" y2="0" vector-effect="non-scaling-stroke" />
+          </svg>
+          <div class="banner"><span id="banner-text"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sparkle" class="sparkle" aria-hidden="true">✦</div>
+
+    <button id="intro-skip" class="intro-skip" hidden>Bỏ qua ⏭</button>
+
+    <div id="intro-end" class="intro-end">
+      <button id="intro-go" class="btn big">Mở quà 🎁</button>
+      <button id="intro-replay" class="link-btn">xem lại ↺</button>
+    </div>
+
+    <div id="intro-start" class="intro-start">
+      <button id="intro-play" class="btn big">▶ Bấm để bắt đầu</button>
+      <p>Bật loa lên nhé 🔊</p>
     </div>
   </section>
 
-  <!-- Lịch quà -->
+  <!-- ============ LỊCH QUÀ ============ -->
   <section id="calendar" class="screen">
     <header class="cal-header">
       <h2 class="title small">Quà cho <span class="friend-name"></span></h2>
+      <p id="intro-text" class="intro"></p>
+      <p id="countdown" class="countdown"></p>
       <p class="progress"><span id="opened-count">0</span> / <span id="total-count">0</span> hộp đã mở</p>
       <div class="progress-bar"><div id="progress-fill"></div></div>
     </header>
@@ -42,6 +144,7 @@
 
     <footer class="footer">
       Làm bằng 💖 bởi <span class="from-name"></span>
+      · <button id="replay-btn" class="link-btn">xem lại intro</button>
       · <button id="reset-btn" class="link-btn" title="Đóng lại tất cả hộp">đóng lại tất cả</button>
     </footer>
   </section>
@@ -89,5 +192,6 @@
 
   <script src="config.js"></script>
   <script src="script.js"></script>
+  <script src="intro.js"></script>
 </body>
 </html>

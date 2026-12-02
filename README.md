@@ -45,3 +45,12 @@ rồi vào http://localhost:8000
 4. Khoảng 1 phút sau, trang sẽ có ở `https://<username>.github.io/happy-birthday/` 🎉
 
 ⚠️ Repo public thì ai có link cũng xem được ảnh, nên chỉ đưa lên những ảnh bạn thấy ổn.
+
+## 4. Intro đèn bàn
+
+Khi mở trang sẽ chạy một đoạn intro: chiếc đèn bàn nhảy vào, nhảy lên chữ "I", bị nảy bật lên trời, rồi đội mũ sinh nhật và ôm bóng bay bay xuống, kèm banner chúc mừng. Âm thanh được tạo bằng code; nếu có `music` trong `config.js` thì nhạc đó sẽ phát lúc đèn bay xuống.
+
+Chỉnh trong `config.js`, mục `introAnimation`:
+- `word`: chữ trên sân khấu (nên có chữ "I")
+- `bannerText`: chữ trên banner
+- `enabled: false`: tắt intro

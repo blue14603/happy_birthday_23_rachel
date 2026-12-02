@@ -6,12 +6,19 @@
 
 const CONFIG = {
   // Tên người được chúc mừng
-  friendName: "Bạn Thân",
+  friendName: "Rachel",
 
   // Tên của bạn (người tặng)
   fromName: "Tớ",
 
-  // Lời mở đầu ở màn hình chào
+  // ---------------- INTRO (đèn bàn nhảy lên chữ I) ----------------
+  introAnimation: {
+    enabled: true,                                 // false = bỏ intro, vào thẳng lịch quà
+    word: "PIXAR",                                 // chữ trên sân khấu (nên có chữ "I")
+    bannerText: "Happy 23rd Birthday Rachelll",    // chữ trên banner
+  },
+
+  // Lời nhắn hiện ở đầu trang lịch quà
   intro: "Hôm nay là một ngày đặc biệt, nên tớ chuẩn bị cho cậu vài món quà nhỏ. Mỗi hộp là một kỷ niệm và một lời chúc. Mở từ từ thôi nhé! 🎁",
 
   // Ngày sinh nhật (YYYY-MM-DD). Dùng cho dòng chữ đếm ngược.

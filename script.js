@@ -36,7 +36,6 @@
     const m = Math.floor((diff % 36e5) / 6e4);
     const s = Math.floor((diff % 6e4) / 1e3);
     el.textContent = `Còn ${d} ngày ${h} giờ ${m} phút ${s} giây nữa ⏳`;
-    if (isLocked()) $("#start-btn").textContent = "Xem trước các hộp quà 👀";
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
@@ -207,13 +206,14 @@
   });
 
   // ---------- Start / reset ----------
-  $("#start-btn").addEventListener("click", () => {
-    $("#welcome").classList.remove("active");
+  // Called by intro.js when the intro finishes
+  window.showCalendar = () => {
     $("#calendar").classList.add("active");
     window.scrollTo(0, 0);
-    confetti.burst(window.innerWidth / 2, window.innerHeight / 3, 120);
+    setTimeout(() => confetti.burst(window.innerWidth / 2, window.innerHeight / 3, 120), 300);
     playMusic();
-  });
+  };
+  $("#replay-btn").addEventListener("click", () => location.reload());
   $("#reset-btn").addEventListener("click", () => {
     if (!confirm("Đóng lại tất cả các hộp quà?")) return;
     opened.clear();
@@ -304,5 +304,7 @@
     };
   })();
 
+  window.bdayConfetti = confetti;
+  window.bdayMusic = playMusic;
   refreshState();
 })();
