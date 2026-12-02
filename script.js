@@ -160,7 +160,7 @@
     fig.classList.add("hidden-for-viewer");
     requestAnimationFrame(() => viewer.classList.add("visible"));
 
-    await card.animate([{ transform: flipTransform(src, T) }, { transform: "none" }], { duration: 380, easing: EASE }).finished;
+    await card.animate([{ transform: flipTransform(src, T) }, { transform: "none" }], { duration: 300, easing: EASE }).finished;
     markSeen(i);
     await sleep(160);
     viewer.classList.add("flipped");
@@ -178,7 +178,7 @@
     const src = fig.querySelector(".frame").getBoundingClientRect();
     const T = card.getBoundingClientRect();
     viewer.classList.remove("visible");
-    await card.animate([{ transform: "none" }, { transform: flipTransform(src, T) }], { duration: 300, easing: EASE }).finished;
+    await card.animate([{ transform: "none" }, { transform: flipTransform(src, T) }], { duration: 250, easing: EASE }).finished;
     fig.classList.remove("hidden-for-viewer");
     viewer.classList.remove("open");
     viewer.setAttribute("aria-hidden", "true");
