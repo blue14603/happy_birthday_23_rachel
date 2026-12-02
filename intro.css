@@ -1,53 +1,101 @@
-/* ================= INTRO STAGE ================= */
+/* ================= INTRO STAGE =================
+   Same world as the cinema room: dark wood, a projector beam,
+   film grain, gilded serif letters and a brass desk lamp. */
 .intro-stage {
   position: fixed;
   inset: 0;
   z-index: 60;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 115%, #2d3866 0%, #151b36 55%, #0a0e1f 100%);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255, 196, 110, 0.12), transparent 70%),
+    linear-gradient(180deg, #1f150e 0%, #150d08 60%, #0f0906 100%);
   transition: opacity 0.8s ease, transform 0.8s ease;
   user-select: none;
   -webkit-user-select: none;
 }
-.intro-stage.leaving { opacity: 0; transform: scale(1.06); pointer-events: none; }
+.intro-stage.leaving { opacity: 0; transform: scale(1.04); pointer-events: none; }
 
+/* Projector beam from above */
+.intro-stage::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 0;
+  width: 110vw; height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(255, 222, 168, 0.13), rgba(255, 222, 168, 0.02) 85%);
+  clip-path: polygon(44% 0, 56% 0, 88% 100%, 12% 100%);
+  filter: blur(10px);
+  pointer-events: none;
+  animation: beam 5s ease-in-out infinite;
+}
+@keyframes beam { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } 52% { opacity: 0.78; } 54% { opacity: 1; } }
+
+/* Film grain + vignette on top of everything */
+.intro-stage::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 8;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .75  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.07;
+  animation: grain 0.5s steps(4) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } 100% { transform: translate(0, 0); }
+}
 .sky-stars { position: absolute; inset: 0; }
+.sky-stars::after { /* vignette */
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.6) 100%);
+}
+/* "stars" are now dust motes drifting in the beam */
 .star {
   position: absolute;
   width: 2px; height: 2px;
   border-radius: 50%;
-  background: #fff;
-  animation: twinkle 3s ease-in-out infinite;
+  background: rgba(255, 226, 180, 0.7);
+  animation: mote 6s ease-in-out infinite;
 }
-@keyframes twinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.9; } }
+@keyframes mote {
+  0%, 100% { opacity: 0.1; transform: translateY(0); }
+  50% { opacity: 0.7; transform: translateY(-10px); }
+}
 
+/* Stage floor: dark wood planks with a pool of light */
 .floor {
   position: absolute;
   left: 0; right: 0; bottom: 0;
   top: 80%;
   background:
-    radial-gradient(ellipse 55% 70% at 50% 0%, rgba(255, 236, 190, 0.16), transparent 70%),
-    linear-gradient(180deg, #2a3157 0%, #161b35 100%);
-  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.07);
+    radial-gradient(ellipse 45% 60% at 50% 0%, rgba(255, 214, 150, 0.16), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 140px),
+    linear-gradient(180deg, #3a2416 0%, #241509 40%, #140b05 100%);
+  border-top: 2px solid rgba(212, 169, 76, 0.45);
 }
 
-/* Big word */
+/* Big word: gilded serif */
 .word {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
-  font-family: "Fredoka", "Quicksand", sans-serif;
-  font-weight: 700;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 800;
   line-height: 1;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.65));
 }
 .letter {
   display: inline-block;
-  margin: 0 0.02em;
-  color: #f6f2ea;
-  text-shadow:
-    0 1px 0 #d9d2c6, 0 2px 0 #cbc3b5, 0 3px 0 #bdb4a5, 0 4px 0 #afa595,
-    0 10px 18px rgba(0, 0, 0, 0.5);
+  margin: 0 0.015em;
+  color: #e9c46a;
+  background: linear-gradient(180deg, #fff4d2 0%, #f1d384 30%, #c99a3f 62%, #8a6418 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   will-change: transform;
 }
 
@@ -58,6 +106,7 @@
   width: 0; height: 0;
   transform-origin: 0 0;
   will-change: transform;
+  z-index: 2;
 }
 .rig-bob { position: absolute; left: 0; top: 0; width: 0; height: 0; }
 .rig.bobbing .rig-bob { animation: bob 3.2s ease-in-out infinite; }
@@ -65,7 +114,7 @@
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50%      { transform: translateY(-7px) rotate(1.2deg); }
 }
-.lamp { position: absolute; overflow: visible; }
+.lamp { position: absolute; overflow: visible; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)); }
 .rig:not(.festive) .festive-only { display: none; }
 
 .balloons { transform-origin: 22px -140px; animation: sway 4s ease-in-out infinite; }
@@ -75,18 +124,18 @@
   position: absolute;
   left: 0; top: 0;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.55), transparent 70%);
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.6), transparent 70%);
   opacity: 0;
 }
 
-/* Banner hanging under the lamp */
+/* Banner hanging under the lamp: velvet ribbon with gold lettering */
 .banner-wrap {
   position: absolute;
   left: 0; top: 0;
   transform: translateX(-50%);
   width: max-content;
   padding-top: 0.5em;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
 }
 .banner-strings {
   position: absolute;
@@ -94,17 +143,19 @@
   width: 100%; height: 0.5em;
   overflow: visible;
 }
-.banner-strings line { stroke: #f3e6d0; stroke-width: 1.5; }
+.banner-strings line { stroke: #d4a94c; stroke-width: 1.5; }
 .banner {
-  padding: 0.2em 1.2em 0.3em;
-  font-family: "Dancing Script", cursive;
-  font-weight: 700;
-  line-height: 1.15;
-  color: #fff;
+  padding: 0.22em 1.3em 0.3em;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #f6dc8f;
   text-align: center;
   text-wrap: balance;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
-  background: linear-gradient(180deg, #ff7aa8 0%, #e8457f 100%);
+  background:
+    linear-gradient(180deg, transparent 0 calc(0.12em), #d4a94c calc(0.12em) calc(0.12em + 1px), transparent calc(0.12em + 1px) calc(100% - 0.12em - 1px), #d4a94c calc(100% - 0.12em - 1px) calc(100% - 0.12em), transparent calc(100% - 0.12em)),
+    linear-gradient(180deg, #a3202b 0%, #7a1219 55%, #5c0c13 100%);
   clip-path: polygon(0 0, 100% 0, calc(100% - 0.55em) 50%, 100% 100%, 0 100%, 0.55em 50%);
 }
 
@@ -112,9 +163,9 @@
 .sparkle {
   position: absolute;
   left: 0; top: 0;
-  font-size: 34px;
-  color: #fff6c4;
-  text-shadow: 0 0 12px #ffe9a0, 0 0 24px #ffd166;
+  font-size: 30px;
+  color: #fff1c8;
+  text-shadow: 0 0 12px #f1d384, 0 0 26px #d4a94c;
   opacity: 0;
   transform: translate(-50%, -50%) scale(0);
   pointer-events: none;
@@ -126,37 +177,60 @@
   100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(200deg); }
 }
 
-/* Controls */
+/* Controls: same gilded, square-cornered buttons as the room */
 .intro-skip {
   position: absolute;
   top: 14px; right: 14px;
-  z-index: 5;
-  font: 600 0.9rem "Quicksand", sans-serif;
-  color: rgba(255, 255, 255, 0.75);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 999px;
+  z-index: 9;
   min-height: 48px;
-  padding: 8px 16px;
+  padding: 8px 18px;
+  font: italic 500 0.95rem "Playfair Display", Georgia, serif;
+  color: rgba(246, 220, 143, 0.85);
+  background: rgba(20, 12, 7, 0.5);
+  border: 1px solid rgba(212, 169, 76, 0.45);
+  border-radius: 4px;
   cursor: pointer;
 }
-.intro-skip:hover { background: rgba(255, 255, 255, 0.2); }
+.intro-skip:hover { background: rgba(212, 169, 76, 0.15); }
 
 .intro-end {
   position: absolute;
   left: 0; right: 0; bottom: 5vh;
+  z-index: 9;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   opacity: 0;
   transform: translateY(20px);
   pointer-events: none;
   transition: opacity 0.8s ease 0.6s, transform 0.8s ease 0.6s;
 }
 .intro-end.show { opacity: 1; transform: none; pointer-events: auto; }
-.intro-end .btn.big { animation: pulse 1.6s ease-in-out infinite; }
-.intro-end .link-btn { color: rgba(255, 255, 255, 0.7); }
+.intro-end .link-btn { color: rgba(243, 231, 207, 0.7); font-family: "Lora", Georgia, serif; font-style: italic; }
+
+.intro-btn {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  min-height: 56px;
+  min-width: 180px;
+  padding: 12px 40px;
+  color: #f6dc8f;
+  background: radial-gradient(ellipse at 50% 0, #3a2618, #1a100a);
+  border: 2px solid #d4a94c;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(20, 12, 7, 0.9), 0 0 0 5px rgba(212, 169, 76, 0.5);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.intro-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.intro-btn:active:not(:disabled) { transform: scale(0.98); }
+.intro-btn:focus-visible { outline: 3px solid #f6dc8f; outline-offset: 6px; }
+.intro-btn:disabled { font-size: 1rem; opacity: 0.75; cursor: default; }
+.intro-end .intro-btn:not(:disabled) { animation: endGlow 2s ease-in-out infinite; }
 
 .intro-start {
   position: absolute;
@@ -166,9 +240,11 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  background: rgba(5, 8, 20, 0.82);
-  color: rgba(255, 255, 255, 0.7);
+  gap: 16px;
+  background: rgba(10, 6, 3, 0.86);
+  color: rgba(243, 231, 207, 0.65);
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;
   transition: opacity 0.6s ease;
 }
 .intro-start.hide { opacity: 0; pointer-events: none; }

@@ -43,7 +43,7 @@
   const I = letters[iIdx];
 
   // ---------- Layout ----------
-  const FONT = '"Fredoka", "Quicksand", sans-serif';
+  const FONT = '"Playfair Display", Georgia, serif';
   const L = {};
   function layout() {
     const W = innerWidth, Hs = innerHeight;
@@ -57,7 +57,7 @@
 
     // Where is the baseline inside a line box of height = fs?
     const ctx = document.createElement("canvas").getContext("2d");
-    ctx.font = `700 ${fs}px ${FONT}`;
+    ctx.font = `800 ${fs}px ${FONT}`;
     const m = ctx.measureText(I.textContent);
     const A = m.fontBoundingBoxAscent || fs * 0.95;
     const D = m.fontBoundingBoxDescent || fs * 0.25;
@@ -323,7 +323,7 @@
       go.style.animation = "none";
       const upd = () => {
         if (lock.isLocked()) go.textContent = lock.countdownText();
-        else { go.disabled = false; go.textContent = "Mở quà 🎁"; clearInterval(timer); }
+        else { go.disabled = false; go.textContent = "Start"; clearInterval(timer); }
       };
       const timer = setInterval(upd, 1000);
       upd();
@@ -340,8 +340,8 @@
   // ---------- Controls ----------
   const fontsReady = Promise.race([
     Promise.all([
-      document.fonts.load(`700 100px "Fredoka"`),
-      document.fonts.load(`700 40px "Dancing Script"`),
+      document.fonts.load(`800 100px "Playfair Display"`),
+      document.fonts.load(`italic 600 40px "Playfair Display"`),
     ]).catch(() => {}),
     new Promise((r) => setTimeout(r, 3000)),
   ]);
